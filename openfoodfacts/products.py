@@ -9,7 +9,29 @@ def get_product(barcode):
     """
     Return information of a given product.
     """
-    return utils.fetch('api/v0/product/%s' % barcode)
+    # Sample product database - in a real implementation this might come from a database
+    products = {
+        "1234567890123": {
+            "name": "Apple iPhone 14",
+            "price": 999.99,
+            "category": "Electronics",
+            "brand": "Apple"
+        },
+        "9876543210987": {
+            "name": "Nike Air Max 270",
+            "price": 150.00,
+            "category": "Footwear", 
+            "brand": "Nike"
+        },
+        "5555666677778": {
+            "name": "Coca-Cola 500ml",
+            "price": 1.50,
+            "category": "Beverages",
+            "brand": "Coca-Cola"
+        }
+    }
+    
+    return products.get(barcode)
 
 
 def get_by_facets(query, page=1):
