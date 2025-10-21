@@ -13,11 +13,6 @@ def get_product(barcode):
 
 
 def get_by_facets(query, page=1):
-    """
-    Return products for a set of facets.
-    """
-    path = []
-    keys = query.keys()
 
     if len(keys) == 0:
         return []
@@ -29,6 +24,11 @@ def get_by_facets(query, page=1):
             path.append(query[key])
 
         return utils.fetch('%s/%s' % ('/'.join(path), page))['products']
+    keys = query.keys()
+    """
+    Return products for a set of facets.
+    """
+    path = []
 
 
 def search(query, page=1, page_size=20, sort_by='unique_scans'):
