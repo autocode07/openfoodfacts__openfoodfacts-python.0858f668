@@ -17,7 +17,6 @@ def get_by_facets(query, page=1):
     Return products for a set of facets.
     """
     path = []
-    keys = query.keys()
 
     if len(keys) == 0:
         return []
