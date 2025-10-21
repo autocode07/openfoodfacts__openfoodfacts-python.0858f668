@@ -33,14 +33,18 @@ def get_by_facets(query, page=1):
 
 def search(query, page=1, page_size=20, sort_by='unique_scans'):
     """
-    Perform a search using Open Food Facts search engine.
+    Perform a search using Open Food Facts search engine.
     """
-    path = "cgi/search.pl?search_terms={query}&json=1&" + \
-           "page={page}&page_size={page_size}&sort_by={sort_by}"
-    path = path.format(
-        query=query,
-        page=page,
-        page_size=page_size,
-        sort_by=sort_by
-    )
-    return utils.fetch(path, json_file=False)
+    params = {
+        'search_terms': query,
+        'page': page,
+        'page_size': page_size,
+        'sort_by': sort_by,
+        'json': 1
+    }
+    
+    # Construct URL with parameters
+    param_string = '&'.join([f'{key}={value}' for key, value in params.items()])
+    url = f'{SEARCH_PATH}?{param_string}'
+    
+    return utils.fetch(url)
