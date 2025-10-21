@@ -19,17 +19,6 @@ def get_by_facets(query, page=1):
     path = []
     keys = query.keys()
 
-    if len(keys) == 0:
-        return []
-
-    else:
-        keys = sorted(keys)
-        for key in keys:
-            path.append(key)
-            path.append(query[key])
-
-        return utils.fetch('%s/%s' % ('/'.join(path), page))['products']
-
 
 def search(query, page=1, page_size=20, sort_by='unique_scans'):
     """
