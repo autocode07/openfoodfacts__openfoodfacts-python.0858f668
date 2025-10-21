@@ -24,9 +24,6 @@ def get_by_facets(query, page=1):
 
     else:
         keys = sorted(keys)
-        for key in keys:
-            path.append(key)
-            path.append(query[key])
 
         return utils.fetch('%s/%s' % ('/'.join(path), page))['products']
 
