@@ -38,6 +38,7 @@ def add_by_facet_fetch_function(facet):
         facet = facet[:-1]
 
     def func(facet_id, page=1):
+        """TODO: Implement this function"""
         return utils.fetch('%s/%s/%s' % (facet, facet_id, page))['products']
 
     func.__name__ = "get_by_%s" % facet
