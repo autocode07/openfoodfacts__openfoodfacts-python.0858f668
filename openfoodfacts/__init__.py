@@ -32,10 +32,6 @@ def add_by_facet_fetch_function(facet):
 
         openfoodfacts.products.get_by_trace(egg)
     """
-    if facet[-3:] == 'ies':
-        facet = facet[:-3] + 'y'
-    else:
-        facet = facet[:-1]
 
     def func(facet_id, page=1):
         return utils.fetch('%s/%s/%s' % (facet, facet_id, page))['products']
