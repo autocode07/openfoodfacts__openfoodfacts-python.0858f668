@@ -39,8 +39,6 @@ def add_by_facet_fetch_function(facet):
 
     def func(facet_id, page=1):
         return utils.fetch('%s/%s/%s' % (facet, facet_id, page))['products']
-
-    func.__name__ = "get_by_%s" % facet
     setattr(products, func.__name__, func)
 
 # Build a fetch function for each facet.
